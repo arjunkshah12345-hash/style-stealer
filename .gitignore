@@ -45,3 +45,4 @@ tsconfig.tsbuildinfo
 # local optional skill artifacts
 skills/
 skills-lock.json
+.vercel

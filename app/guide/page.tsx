@@ -1,88 +1,65 @@
-import Link from "next/link";
-
 const STEPS = [
   {
-    title: "Provide URL",
-    body: "Paste a target URL into the extractor form. The input supports domains with or without protocol."
+    title: "Submit domain",
+    body: "Paste a website domain or full URL. Protocol is optional."
   },
   {
-    title: "Run Extraction",
-    body: "Firecrawl collects branding, HTML, and screenshot data while the CSS parser resolves design tokens."
+    title: "Run extraction",
+    body: "Firecrawl + CSS analysis produces a unified token model."
   },
   {
-    title: "Review Tokens",
-    body: "Validate extracted colors, typography, spacing, radius, and interaction hints in the results panel."
+    title: "Inspect output",
+    body: "Validate palette, type hierarchy, spacing, and component behavior."
   },
   {
-    title: "Export Specs",
-    body: "Download design.md and JSON payload for direct use in AI coding agent prompts or pipelines."
+    title: "Ship with agents",
+    body: "Export design.md/JSON and feed into your coding workflow."
   }
 ];
 
 export default function GuidePage() {
   return (
-    <main>
-      <section className="hero-wrap">
-        <div className="ambient ambient-one" />
-        <div className="ambient ambient-two" />
-
-        <div className="shell hero-shell reveal" style={{ ["--delay" as string]: "0ms" }}>
-          <header className="topbar reveal" style={{ ["--delay" as string]: "100ms" }}>
-            <p className="mono-label">USAGE PLAYBOOK</p>
-            <div className="nav-links">
-              <Link href="/">Home</Link>
-              <Link href="/guide">Guide</Link>
-              <Link href="/about">About</Link>
-            </div>
-          </header>
-
-          <article className="hero-card reveal" style={{ ["--delay" as string]: "180ms" }}>
-            <h1>How to operate Style Stealer end-to-end.</h1>
-            <p className="intro">
-              Follow this flow to move from raw website URL to AI-ready design specification with consistent output quality.
-            </p>
-          </article>
+    <main className="min-h-screen bg-black text-[#f0f0f0]">
+      <header className="frost-border border-x-0 border-t-0">
+        <div className="mx-auto flex h-[72px] w-[min(100vw-40px,1100px)] items-center justify-between">
+          <p className="display-favorit text-sm tracking-[0.35px]">STYLE STEALER</p>
+          <nav className="flex items-center gap-2">
+            <a className="nav-link rounded-full px-3 py-1" href="/">
+              Home
+            </a>
+            <a className="nav-link rounded-full px-3 py-1" href="/guide">
+              Guide
+            </a>
+            <a className="nav-link rounded-full px-3 py-1" href="/about">
+              About
+            </a>
+          </nav>
         </div>
+      </header>
+
+      <section className="mx-auto w-[min(100vw-40px,1100px)] py-14">
+        <p className="section-label">GUIDE</p>
+        <h1 className="display-domaine mt-4 max-w-[11ch] text-[clamp(3.2rem,7vw,5.2rem)] leading-[1] tracking-[-0.96px]">
+          Operational flow from URL to design contract.
+        </h1>
       </section>
 
-      <section className="shell section reveal" style={{ ["--delay" as string]: "120ms" }}>
-        <p className="mono-label">WORKFLOW</p>
-        <div className="feature-grid">
+      <section className="mx-auto w-[min(100vw-40px,1100px)] pb-14">
+        <p className="section-label">WORKFLOW</p>
+        <div className="mt-5 space-y-0">
           {STEPS.map((step, index) => (
-            <article className="card feature-card reveal" key={step.title} style={{ ["--delay" as string]: `${170 + index * 90}ms` }}>
-              <h2>{step.title}</h2>
-              <p>{step.body}</p>
+            <article
+              className={`frost-border border-x-0 ${index === 0 ? "border-t" : "border-t-0"} ${index === STEPS.length - 1 ? "border-b" : ""} py-5`}
+              key={step.title}
+            >
+              <div className="grid gap-2 md:grid-cols-[0.42fr_1fr]">
+                <h2 className="display-favorit text-[clamp(1.5rem,3.5vw,2.4rem)] leading-[1.2] tracking-[-1.2px]">{step.title}</h2>
+                <p className="text-base leading-[1.6] text-[#a1a4a5]">{step.body}</p>
+              </div>
             </article>
           ))}
         </div>
       </section>
-
-      <section className="shell section reveal" style={{ ["--delay" as string]: "150ms" }}>
-        <p className="mono-label">BEST PRACTICES</p>
-        <div className="faq-grid">
-          <article className="card faq-card">
-            <h3>Always verify primary tokens</h3>
-            <p>Check top colors and typography families before passing output to agents.</p>
-          </article>
-          <article className="card faq-card">
-            <h3>Use markdown + JSON together</h3>
-            <p>Markdown is human-friendly; JSON is script-friendly for internal automation.</p>
-          </article>
-          <article className="card faq-card">
-            <h3>Preserve legal boundaries</h3>
-            <p>Use style language only and replace all source copy/content with your own.</p>
-          </article>
-        </div>
-      </section>
-
-      <footer className="footer-band reveal" style={{ ["--delay" as string]: "120ms" }}>
-        <div className="shell footer-inner">
-          <h2>Start extracting with production-safe defaults.</h2>
-          <Link className="nav-pill" href="/">
-            Open Extractor
-          </Link>
-        </div>
-      </footer>
     </main>
   );
 }

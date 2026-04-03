@@ -42,4 +42,53 @@ export type StyleAnalysisResult = {
   branding?: FirecrawlBranding;
   cssTokens: CssTokenAnalysis;
   generatedMarkdown: string;
+  generatedByModel?: string;
+  usedAiSynthesis?: boolean;
+};
+
+export type CleanDesignSpec = {
+  designSystemName: string;
+  summary: string;
+  colors: {
+    primary: string;
+    secondary: string;
+    accent: string;
+    background: string;
+    text: string;
+    border: string;
+    mutedText: string;
+    additional: string[];
+  };
+  typography: {
+    displayFamily: string;
+    headingFamily: string;
+    bodyFamily: string;
+    monoFamily: string;
+    heroSize: string;
+    headingSize: string;
+    bodySize: string;
+    captionSize: string;
+  };
+  spacing: {
+    baseUnit: string;
+    scale: string[];
+    sectionGap: string;
+    containerMaxWidth: string;
+  };
+  radius: {
+    primary: string;
+    secondary: string;
+    pill: string;
+  };
+  components: {
+    buttons: string[];
+    cards: string[];
+    inputs: string[];
+    navigation: string[];
+  };
+  motion: {
+    style: string;
+    interactions: string[];
+  };
+  implementationNotes: string[];
 };

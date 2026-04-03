@@ -10,6 +10,7 @@ Style Stealer uses Firecrawl + CSS analysis to infer:
 - Typography stacks and scale hints
 - Spacing and radius tokens
 - Component style patterns
+- Optional AI normalization via OpenRouter (clean, canonical output)
 
 It is built for design-system transfer, not content cloning.
 
@@ -17,6 +18,7 @@ It is built for design-system transfer, not content cloning.
 - Firecrawl `v2/scrape` integration (`branding`, `rawHtml`, `html`, `screenshot`)
 - CSS declaration analysis from inline styles and linked stylesheets
 - Merged style token output
+- AI cleanup pipeline that normalizes noisy extraction into clean primary/secondary/accent, typography roles, spacing/radius scales
 - Exportable `design.md` and structured JSON payload
 - Multi-page product UI with motion and micro-interactions
 
@@ -39,6 +41,11 @@ cp .env.example .env.local
 3. Add API key:
 ```bash
 FIRECRAWL_API_KEY=your_key_here
+```
+Optional for AI-cleaned output:
+```bash
+OPENROUTER_API_KEY=your_openrouter_key
+OPENROUTER_MODEL=meta-llama/llama-3.3-70b-instruct:free
 ```
 4. Run:
 ```bash
